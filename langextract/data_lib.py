@@ -104,6 +104,10 @@ def dict_to_annotated_document(
 
     char_int = extractions.get("char_interval")
     if char_int:
+      if 'start' in char_int:
+        char_int['start_pos'] = char_int.pop('start')
+      if 'end' in char_int:
+        char_int['end_pos'] = char_int.pop('end')
       extractions["char_interval"] = data.CharInterval(**char_int)
     else:
       extractions["char_interval"] = None

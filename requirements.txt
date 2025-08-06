@@ -1,0 +1,4 @@
+flask
+langextract
+python-dotenv
+# 其他依赖如有需要可补充
