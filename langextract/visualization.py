@@ -110,8 +110,8 @@ _VISUALIZATION_CSS = textwrap.dedent("""\
       text-align: center; font-size: 12px; color: #666; margin-top: 4px;
     }
     .lx-text-window {
-      font-family: monospace; white-space: pre-wrap; border: 1px solid #90caf9;
-      padding: 12px; max-height: 260px; overflow-y: auto; margin-bottom: 12px;
+      font-family: monospace; background-color: #F0F4F8; white-space: pre-wrap; border: 1px solid #90caf9;
+      padding: 12px; max-height: 33em; overflow-y: auto; margin-bottom: 12px;
       line-height: 1.6;
     }
     .lx-attributes-panel {
@@ -538,6 +538,7 @@ def visualize(
     animation_speed: float = 1.0,
     show_legend: bool = True,
     gif_optimized: bool = True,
+    show_progress: bool = True,
 ) -> 'HTML | str':
   """Visualises extraction data as animated highlighted HTML.
 
@@ -548,6 +549,7 @@ def visualize(
       to colours.
     gif_optimized: If ``True``, applies GIF-optimized styling with larger fonts,
       better contrast, and improved dimensions for video capture.
+    show_progress: Whether to show a progress bar during loading.
 
   Returns:
     An :class:`IPython.display.HTML` object if IPython is available, otherwise
@@ -559,7 +561,11 @@ def visualize(
     if not file_path.exists():
       raise FileNotFoundError(f'JSONL file not found: {file_path}')
 
-    documents = list(_io.load_annotated_documents_jsonl(file_path))
+    documents = list(
+        _io.load_annotated_documents_jsonl(
+            file_path, show_progress=show_progress
+        )
+    )
     if not documents:
       raise ValueError(f'No documents found in JSONL file: {file_path}')
 
