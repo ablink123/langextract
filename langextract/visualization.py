@@ -539,6 +539,7 @@ def visualize(
     show_legend: bool = True,
     gif_optimized: bool = True,
     show_progress: bool = True,
+    show_progress: bool = True,
 ) -> 'HTML | str':
   """Visualises extraction data as animated highlighted HTML.
 
@@ -549,6 +550,7 @@ def visualize(
       to colours.
     gif_optimized: If ``True``, applies GIF-optimized styling with larger fonts,
       better contrast, and improved dimensions for video capture.
+    show_progress: Whether to show a progress bar during loading.
     show_progress: Whether to show a progress bar during loading.
 
   Returns:
@@ -561,6 +563,11 @@ def visualize(
     if not file_path.exists():
       raise FileNotFoundError(f'JSONL file not found: {file_path}')
 
+    documents = list(
+        _io.load_annotated_documents_jsonl(
+            file_path, show_progress=show_progress
+        )
+    )
     documents = list(
         _io.load_annotated_documents_jsonl(
             file_path, show_progress=show_progress
